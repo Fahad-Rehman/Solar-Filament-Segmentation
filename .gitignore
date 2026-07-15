@@ -61,3 +61,22 @@ dist/
 *.swp
 *~
 
+# Generated runtime logs
+reports/data_audit/*.log
+
+# Machine-specific environment snapshots
+reports/data_audit/environment.json
+
+# Generated audit visualizations
+reports/data_audit/representative/*.png
+
+# Future generated artifacts
+experiments/*/checkpoints/
+experiments/*/predictions/
+experiments/*/visualizations/
+experiments/*/curves/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
