@@ -1,0 +1,66 @@
+[project]
+name = "filament-segmentation-2026"
+project_root = ".."
+raw_root = "MAGFiLO_1.0_Kaggle_2026"
+train_images = "MAGFiLO_1.0_Kaggle_2026/train/train_images"
+test_images = "MAGFiLO_1.0_Kaggle_2026/test/test_images"
+annotation_json = "MAGFiLO_1.0_Kaggle_2026/train/MAGFiLO_1.0_Annotations_kaggle2026_train.json"
+seed = 2026
+
+[phase0_evidence]
+summary = "reports/data_audit/summary.json"
+file_inventory = "reports/data_audit/file_inventory.csv"
+image_checksums = "reports/data_audit/image_checksums.csv"
+observation_groups = "reports/data_audit/observation_groups.csv"
+annotation_agreement = "reports/data_audit/annotation_agreement.csv"
+temporal_pairs = "reports/data_audit/temporal_pairs.csv"
+
+[manifest]
+schema_version = 1
+hash_algorithm = "sha256"
+expected_train_records = 1154
+expected_train_physical_observations = 707
+expected_test_records = 180
+expected_source_annotations = 8199
+expected_annotation_variants = 1154
+expected_total_polygons = 8199
+expected_total_polygon_vertices = 648290
+expected_total_stored_area = 17380527.0
+expected_repeated_train_rows = 743
+expected_variant_count_1_rows = 411
+expected_variant_count_2_rows = 290
+expected_variant_count_3_rows = 453
+expected_populated_category_1_rows = 167
+expected_populated_category_2_rows = 347
+expected_populated_category_3_rows = 640
+expected_cross_temporal_pairs = 3
+expected_temporal_clusters = 874
+expected_singleton_temporal_clusters = 861
+expected_two_member_temporal_clusters = 13
+expected_cross_temporal_cluster_ids = ["TC-0051", "TC-0101", "TC-0158"]
+expected_temporal_mapping_sha256 = "dbe9e031c1965e115a649fc8175e502dcb5fc9d30fd56616e96a14e15914a8eb"
+temporal_window_seconds = 60
+train_split_value = "unassigned"
+test_split_value = "official_test"
+preserve_annotation_variants = true
+allow_test_content_fields = false
+verify_reproducible_build = true
+parquet_compression = "zstd"
+
+known_cross_temporal_pairs = [
+  { train_filename = "20130208063154Uh.jpeg", test_filename = "20130208063134Lh.jpeg", delta_seconds = 20 },
+  { train_filename = "20150913082014Th.jpeg", test_filename = "20150913082034Lh.jpeg", delta_seconds = 20 },
+  { train_filename = "20201228202430Ch.jpeg", test_filename = "20201228202510Mh.jpeg", delta_seconds = 40 },
+]
+
+[outputs]
+canonical_dir = "data_processed/canonical"
+train_csv = "train_manifest.csv"
+train_parquet = "train_manifest.parquet"
+test_csv = "test_manifest.csv"
+test_parquet = "test_manifest.parquet"
+combined_csv = "canonical_manifest.csv"
+combined_parquet = "canonical_manifest.parquet"
+schema_json = "manifest_schema.json"
+summary_json = "manifest_summary.json"
+checksums_json = "manifest_checksums.json"

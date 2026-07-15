@@ -166,10 +166,9 @@ class PhaseBoundaryTests(unittest.TestCase):
             self.assertEqual(row["authorized_full_runs"], "1")
             self.assertEqual(row["completed_full_runs"], "0")
 
-    def test_no_phase1_or_training_artifacts_exist(self) -> None:
+    def test_no_phase2_conversion_or_training_artifacts_exist(self) -> None:
         for directory in (
             PROJECT_ROOT / "splits",
-            PROJECT_ROOT / "data_processed" / "canonical",
             PROJECT_ROOT / "data_processed" / "yolo26",
             PROJECT_ROOT / "data_processed" / "mask2former",
             PROJECT_ROOT / "experiments" / "yolo26s_baseline",

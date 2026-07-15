@@ -1,0 +1,26 @@
+{
+  "hash_algorithm": "sha256",
+  "inputs": {
+    "phase0_annotation_agreement": "9d7e71dfbccf91137182abe8a6afdf5209ba719673229a4e93646729e9c9fc6c",
+    "phase0_file_inventory": "a9be1406d1939509348d377158b6c4313439b122734fe0bb9183ede30b911ff2",
+    "phase0_image_checksums": "b4f00f533f45167e3ed37fd347ebb8f1b8a98d9188b53c8e13dce898ae14a6f0",
+    "phase0_observation_groups": "27e9fda43d66422d2e84bb5bb3fc8c007fcb9393a240db341b6f047fb84f2525",
+    "phase0_summary": "cf14add997bf4d5cf7f2919bb079d1f9860c2a62629d144f321243640d148bdf",
+    "phase0_temporal_pairs": "a75a324be1c0b140069813df0f8558bf16e14975abb788feaed972585b343d89",
+    "raw_snapshot": "b59840e0866f6ba879562f9e02c6bdf9405923c1d9b484b994757130a4a41811",
+    "source_annotation_json": "5da9e92b5a1a1947fd5d57adb6688269625c48ec1ef884daf2a01618c9ed54a1"
+  },
+  "outputs": {
+    "canonical_manifest.csv": "c404f3690a4dfadb03279ed125ee28b3616a6a8bd59081f251d55cf7c0272d19",
+    "canonical_manifest.parquet": "96db75abd0bff0349da722e1fad3dabe22755b7a0e24bcda01c89a80e6535435",
+    "manifest_schema.json": "ca447011fe2610c1d13a2256c0ef07e8fefeb337e0198d4ac215128d6401f385",
+    "manifest_summary.json": "cdac3cff8afbf536fd6dc302a14f26ac07e841ac9c89acfa152722da8505fb2c",
+    "test_manifest.csv": "458a9a48c82c14dcd7061925d0bd700a14e8089ff9d77a2f5a7b4f73fb691df7",
+    "test_manifest.parquet": "7f42b92dcf5ed77ad3a10d35650723ce8e744b64b1d83efd26c22d72651e1bb4",
+    "train_manifest.csv": "9da6dc52ab2cf035dbe3c3f3034f9bab5197e24fb73ddabd5c3887f40cf4dff4",
+    "train_manifest.parquet": "3baba8ad1aa7c06ebabef0c4bb743d6eccf3848ec3947cc2761e8ad68a5ae950"
+  },
+  "schema_version": 1,
+  "self_checksum_included": false,
+  "self_checksum_note": "manifest_checksums.json is intentionally excluded to avoid recursion"
+}

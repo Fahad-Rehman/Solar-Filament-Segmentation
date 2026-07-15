@@ -1,0 +1,2 @@
+# Typed Parquet output for the Phase 1 canonical manifest.
+pyarrow==25.0.0

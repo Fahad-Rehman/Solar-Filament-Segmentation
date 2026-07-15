@@ -28,10 +28,19 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Generated dataset representations. Keep only the scaffold directories.
+# Generated dataset representations. Keep scaffolds and approved canonical manifests.
 /data_processed/**
 !/data_processed/*/
 !/data_processed/*/.gitkeep
+!/data_processed/canonical/train_manifest.csv
+!/data_processed/canonical/train_manifest.parquet
+!/data_processed/canonical/test_manifest.csv
+!/data_processed/canonical/test_manifest.parquet
+!/data_processed/canonical/canonical_manifest.csv
+!/data_processed/canonical/canonical_manifest.parquet
+!/data_processed/canonical/manifest_schema.json
+!/data_processed/canonical/manifest_summary.json
+!/data_processed/canonical/manifest_checksums.json
 **/generated_masks/
 **/mask_cache/
 

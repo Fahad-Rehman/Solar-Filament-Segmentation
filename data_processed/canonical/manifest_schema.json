@@ -1,0 +1,357 @@
+{
+  "allowed_values": {
+    "dataset_partition": [
+      "train",
+      "test"
+    ],
+    "split": [
+      "unassigned",
+      "official_test"
+    ]
+  },
+  "area_semantics": "Annotation area fields use stored source COCO instance area values; no annotations are merged, rasterized, repaired, or reconciled.",
+  "column_order": [
+    "record_id",
+    "dataset_partition",
+    "source_coco_image_id",
+    "source_record_index",
+    "physical_image_id",
+    "group_id",
+    "annotation_set_id",
+    "annotation_batch_id",
+    "original_filename",
+    "normalized_filename",
+    "image_relative_path",
+    "annotation_source_relative_path",
+    "source_annotation_ids",
+    "image_sha256",
+    "capture_timestamp",
+    "capture_date",
+    "source_site_suffix",
+    "width",
+    "height",
+    "image_mode",
+    "image_format",
+    "instance_count",
+    "populated_category_count",
+    "category_1_count",
+    "category_2_count",
+    "category_3_count",
+    "category_4_count",
+    "total_polygon_count",
+    "total_polygon_vertex_count",
+    "total_foreground_area_from_annotations",
+    "foreground_fraction_from_annotations",
+    "minimum_instance_area",
+    "maximum_instance_area",
+    "median_instance_area",
+    "has_repeated_annotation_variants",
+    "annotation_variant_count",
+    "temporal_cluster_60s_id",
+    "is_temporally_connected_to_test",
+    "split"
+  ],
+  "fields": [
+    {
+      "description": "Globally unique deterministic manifest row ID.",
+      "logical_type": "string",
+      "name": "record_id",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Source partition: train or test.",
+      "logical_type": "string",
+      "name": "dataset_partition",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Original COCO images.id; null for test.",
+      "logical_type": "string",
+      "name": "source_coco_image_id",
+      "nullable": true,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Zero-based index in source COCO images; null for test.",
+      "logical_type": "int64",
+      "name": "source_record_index",
+      "nullable": true,
+      "parquet_type": "int64"
+    },
+    {
+      "description": "Stable physical-JPEG ID derived from normalized stem.",
+      "logical_type": "string",
+      "name": "physical_image_id",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Unicode-normalized, case-folded physical filename stem.",
+      "logical_type": "string",
+      "name": "group_id",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Stable independent annotation-variant ID; null for test.",
+      "logical_type": "string",
+      "name": "annotation_set_id",
+      "nullable": true,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Supported six-digit COCO ID prefix; null for test/unsupported IDs.",
+      "logical_type": "string",
+      "name": "annotation_batch_id",
+      "nullable": true,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Filename exactly as supplied by the source.",
+      "logical_type": "string",
+      "name": "original_filename",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "NFC-normalized, case-folded filename.",
+      "logical_type": "string",
+      "name": "normalized_filename",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "POSIX image path relative to immutable raw root.",
+      "logical_type": "string",
+      "name": "image_relative_path",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "POSIX COCO JSON path relative to immutable raw root; null for test.",
+      "logical_type": "string",
+      "name": "annotation_source_relative_path",
+      "nullable": true,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Sorted source annotation IDs encoded as a JSON array; null for test.",
+      "logical_type": "json_string",
+      "name": "source_annotation_ids",
+      "nullable": true,
+      "parquet_type": "string"
+    },
+    {
+      "description": "SHA-256 of the physical JPEG.",
+      "logical_type": "string",
+      "name": "image_sha256",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Naive source capture timestamp at second precision.",
+      "logical_type": "timestamp_us",
+      "name": "capture_timestamp",
+      "nullable": false,
+      "parquet_type": "timestamp[us]"
+    },
+    {
+      "description": "Calendar date derived from capture_timestamp.",
+      "logical_type": "date32",
+      "name": "capture_date",
+      "nullable": false,
+      "parquet_type": "date32[day]"
+    },
+    {
+      "description": "Filename suffix following the fourteen-digit timestamp, when derivable.",
+      "logical_type": "string",
+      "name": "source_site_suffix",
+      "nullable": true,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Image width in pixels.",
+      "logical_type": "int32",
+      "name": "width",
+      "nullable": false,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Image height in pixels.",
+      "logical_type": "int32",
+      "name": "height",
+      "nullable": false,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Image mode carried forward from Phase 0 integrity evidence.",
+      "logical_type": "string",
+      "name": "image_mode",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Image format carried forward from Phase 0 integrity evidence.",
+      "logical_type": "string",
+      "name": "image_format",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "Number of source instances; null for test.",
+      "logical_type": "int32",
+      "name": "instance_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Number of categories populated in this annotation set; null for test.",
+      "logical_type": "int32",
+      "name": "populated_category_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Source category 1 instance count; null for test.",
+      "logical_type": "int32",
+      "name": "category_1_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Source category 2 instance count; null for test.",
+      "logical_type": "int32",
+      "name": "category_2_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Source category 3 instance count; null for test.",
+      "logical_type": "int32",
+      "name": "category_3_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Source category 4 instance count; null for test.",
+      "logical_type": "int32",
+      "name": "category_4_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Number of source polygon rings; null for test.",
+      "logical_type": "int32",
+      "name": "total_polygon_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Total vertices in source polygon rings; null for test.",
+      "logical_type": "int64",
+      "name": "total_polygon_vertex_count",
+      "nullable": true,
+      "parquet_type": "int64"
+    },
+    {
+      "description": "Sum of stored source instance areas; null for test.",
+      "logical_type": "float64",
+      "name": "total_foreground_area_from_annotations",
+      "nullable": true,
+      "parquet_type": "double"
+    },
+    {
+      "description": "Stored-area sum divided by image area; null for test.",
+      "logical_type": "float64",
+      "name": "foreground_fraction_from_annotations",
+      "nullable": true,
+      "parquet_type": "double"
+    },
+    {
+      "description": "Minimum stored source instance area; null for test.",
+      "logical_type": "float64",
+      "name": "minimum_instance_area",
+      "nullable": true,
+      "parquet_type": "double"
+    },
+    {
+      "description": "Maximum stored source instance area; null for test.",
+      "logical_type": "float64",
+      "name": "maximum_instance_area",
+      "nullable": true,
+      "parquet_type": "double"
+    },
+    {
+      "description": "Median stored source instance area; null for test.",
+      "logical_type": "float64",
+      "name": "median_instance_area",
+      "nullable": true,
+      "parquet_type": "double"
+    },
+    {
+      "description": "Whether the train physical JPEG has multiple annotation records; null for test.",
+      "logical_type": "bool",
+      "name": "has_repeated_annotation_variants",
+      "nullable": true,
+      "parquet_type": "bool"
+    },
+    {
+      "description": "Number of train annotation records for the JPEG; null for test.",
+      "logical_type": "int32",
+      "name": "annotation_variant_count",
+      "nullable": true,
+      "parquet_type": "int32"
+    },
+    {
+      "description": "Deterministic Phase 0 connected-component ID at 60 seconds.",
+      "logical_type": "string",
+      "name": "temporal_cluster_60s_id",
+      "nullable": false,
+      "parquet_type": "string"
+    },
+    {
+      "description": "True only for members of a cluster spanning train and test.",
+      "logical_type": "bool",
+      "name": "is_temporally_connected_to_test",
+      "nullable": false,
+      "parquet_type": "bool"
+    },
+    {
+      "description": "Unassigned for train; official_test for test.",
+      "logical_type": "string",
+      "name": "split",
+      "nullable": false,
+      "parquet_type": "string"
+    }
+  ],
+  "row_granularity": {
+    "test": "one metadata-only row per official test physical JPEG",
+    "train": "one row per source COCO images record (independent annotation variant)"
+  },
+  "schema_version": 1,
+  "test_forbidden_content_fields": [
+    "source_coco_image_id",
+    "source_record_index",
+    "annotation_set_id",
+    "annotation_batch_id",
+    "annotation_source_relative_path",
+    "source_annotation_ids",
+    "instance_count",
+    "populated_category_count",
+    "category_1_count",
+    "category_2_count",
+    "category_3_count",
+    "category_4_count",
+    "total_polygon_count",
+    "total_polygon_vertex_count",
+    "total_foreground_area_from_annotations",
+    "foreground_fraction_from_annotations",
+    "minimum_instance_area",
+    "maximum_instance_area",
+    "median_instance_area",
+    "has_repeated_annotation_variants",
+    "annotation_variant_count"
+  ]
+}

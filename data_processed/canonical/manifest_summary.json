@@ -1,0 +1,151 @@
+{
+  "categories": {
+    "names": {
+      "1": "Left",
+      "2": "Right",
+      "3": "Unidentifiable",
+      "4": "Ambiguous"
+    },
+    "source_instance_counts": {
+      "1": 2535,
+      "2": 2590,
+      "3": 3074,
+      "4": 0
+    }
+  },
+  "counts": {
+    "combined_manifest_records": 1334,
+    "combined_physical_observations": 887,
+    "cross_train_test_temporal_pairs": 3,
+    "independent_train_annotation_sets": 1154,
+    "populated_category_row_distribution": {
+      "1": 167,
+      "2": 347,
+      "3": 640
+    },
+    "repeated_train_manifest_records": 743,
+    "repeated_train_physical_observations": 296,
+    "singleton_temporal_clusters": 861,
+    "source_instance_annotations": 8199,
+    "temporal_clusters": 874,
+    "test_manifest_records": 180,
+    "test_physical_observations_connected_to_train": 3,
+    "total_polygon_vertices": 648290,
+    "total_source_polygons": 8199,
+    "total_stored_annotation_area": 17380527.0,
+    "train_manifest_records": 1154,
+    "train_physical_observations_connected_to_test": 3,
+    "two_member_temporal_clusters": 13,
+    "unique_test_physical_observations": 180,
+    "unique_train_physical_observations": 707,
+    "variant_count_row_distribution": {
+      "1": 411,
+      "2": 290,
+      "3": 453
+    }
+  },
+  "identical_hashes_under_different_filenames": [],
+  "identifiers": {
+    "annotation_batch_id": "six-digit prefix only when supported by the COCO image ID",
+    "annotation_set_id": "annotation_set:<source_coco_image_id>",
+    "group_id": "NFC-normalized and case-folded physical filename stem",
+    "physical_image_id": "physical:<normalized_stem>",
+    "record_id": "train:<source_coco_image_id> or official_test:<normalized_stem>"
+  },
+  "input_sha256": {
+    "phase0_annotation_agreement": "9d7e71dfbccf91137182abe8a6afdf5209ba719673229a4e93646729e9c9fc6c",
+    "phase0_file_inventory": "a9be1406d1939509348d377158b6c4313439b122734fe0bb9183ede30b911ff2",
+    "phase0_image_checksums": "b4f00f533f45167e3ed37fd347ebb8f1b8a98d9188b53c8e13dce898ae14a6f0",
+    "phase0_observation_groups": "27e9fda43d66422d2e84bb5bb3fc8c007fcb9393a240db341b6f047fb84f2525",
+    "phase0_summary": "cf14add997bf4d5cf7f2919bb079d1f9860c2a62629d144f321243640d148bdf",
+    "phase0_temporal_pairs": "a75a324be1c0b140069813df0f8558bf16e14975abb788feaed972585b343d89",
+    "raw_snapshot": "b59840e0866f6ba879562f9e02c6bdf9405923c1d9b484b994757130a4a41811",
+    "source_annotation_json": "5da9e92b5a1a1947fd5d57adb6688269625c48ec1ef884daf2a01618c9ed54a1"
+  },
+  "phase": 1,
+  "phase_gate": {
+    "canonical_manifest_passed": true,
+    "phase2_started": false
+  },
+  "raw": {
+    "snapshot_sha256": "b59840e0866f6ba879562f9e02c6bdf9405923c1d9b484b994757130a4a41811",
+    "unchanged": true
+  },
+  "row_order": "train by group/batch/source ID, followed by test by group/record ID",
+  "schema_version": 1,
+  "seed": 2026,
+  "split_policy": {
+    "near-test_observations_removed_or_quarantined": false,
+    "phase2_resolution_required": true,
+    "test": "official_test",
+    "train": "unassigned"
+  },
+  "temporal_metadata": {
+    "cluster_source": "reports/data_audit/image_checksums.csv",
+    "cross_cluster_ids": [
+      "TC-0051",
+      "TC-0101",
+      "TC-0158"
+    ],
+    "known_cross_pairs": [
+      {
+        "delta_seconds": 20,
+        "test_filename": "20130208063134Lh.jpeg",
+        "train_filename": "20130208063154Uh.jpeg"
+      },
+      {
+        "delta_seconds": 20,
+        "test_filename": "20150913082034Lh.jpeg",
+        "train_filename": "20150913082014Th.jpeg"
+      },
+      {
+        "delta_seconds": 40,
+        "test_filename": "20201228202510Mh.jpeg",
+        "train_filename": "20201228202430Ch.jpeg"
+      }
+    ],
+    "mapping_sha256": "dbe9e031c1965e115a649fc8175e502dcb5fc9d30fd56616e96a14e15914a8eb",
+    "window_seconds": 60
+  },
+  "test_restrictions": {
+    "forbidden_content_fields_are_null": true,
+    "forbidden_fields": [
+      "source_coco_image_id",
+      "source_record_index",
+      "annotation_set_id",
+      "annotation_batch_id",
+      "annotation_source_relative_path",
+      "source_annotation_ids",
+      "instance_count",
+      "populated_category_count",
+      "category_1_count",
+      "category_2_count",
+      "category_3_count",
+      "category_4_count",
+      "total_polygon_count",
+      "total_polygon_vertex_count",
+      "total_foreground_area_from_annotations",
+      "foreground_fraction_from_annotations",
+      "minimum_instance_area",
+      "maximum_instance_area",
+      "median_instance_area",
+      "has_repeated_annotation_variants",
+      "annotation_variant_count"
+    ],
+    "metadata_only": true
+  },
+  "validation": {
+    "annotation_variants_preserved": true,
+    "csv_parquet_schema_and_row_parity": true,
+    "deterministic_twin_build_verified": true,
+    "group_metadata_consistent": true,
+    "no_train_validation_split_assigned": true,
+    "raw_snapshot_matches_phase0": true,
+    "source_records_preserved": true,
+    "temporal_pairs_preserved": true,
+    "test_content_restrictions_passed": true,
+    "train_test_filename_non_overlap": true,
+    "train_test_hash_non_overlap": true,
+    "train_test_timestamp_non_overlap": true
+  }
+}
