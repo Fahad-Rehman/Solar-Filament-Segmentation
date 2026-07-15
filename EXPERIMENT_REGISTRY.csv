@@ -1,0 +1,3 @@
+experiment_id,model,task,status,seed,input_size,pretrained_weights,authorized_full_runs,completed_full_runs,notes
+yolo26s_baseline,yolo26s-seg.pt,instance_segmentation,planned,2026,1024,true,1,0,No weights downloaded and no training started
+mask2former_baseline,Mask2Former,instance_segmentation,planned,2026,,true,1,0,Backbone selection deferred and no training started

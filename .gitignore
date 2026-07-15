@@ -1,0 +1,63 @@
+# Immutable local inputs and environments
+/MAGFiLO_1.0_Kaggle_2026/
+/solar-env/
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+*.key
+*.pem
+
+# Python caches and local tooling state
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated dataset representations. Keep only the scaffold directories.
+/data_processed/**
+!/data_processed/*/
+!/data_processed/*/.gitkeep
+**/generated_masks/
+**/mask_cache/
+
+# Model weights, checkpoints, predictions, and trainer output
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+/runs/
+/wandb/
+/mlruns/
+/lightning_logs/
+/tensorboard/
+**/checkpoints/
+**/weights/
+**/predictions/
+events.out.tfevents.*
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+

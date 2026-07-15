@@ -1,0 +1,6 @@
+# Install separately so the CUDA wheel index does not replace the general index
+# used for the audit dependencies.
+--index-url https://download.pytorch.org/whl/cu132
+torch==2.12.1
+torchvision==0.27.1
+

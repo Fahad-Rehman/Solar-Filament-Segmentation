@@ -1,0 +1,8 @@
+# Phase 0 audit dependencies for Python 3.12.
+numpy==1.26.4
+Pillow==10.2.0
+matplotlib==3.8.3
+pycocotools==2.0.11
+Shapely==2.1.2
+psutil==7.0.0
+

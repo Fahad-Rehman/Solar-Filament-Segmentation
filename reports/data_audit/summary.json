@@ -1,0 +1,221 @@
+{
+  "agreement": {
+    "binary_iou": {
+      "count": 598,
+      "max": 0.8035566584,
+      "mean": 0.4558975817142141,
+      "median": 0.47151270675,
+      "min": 0.0
+    },
+    "groups_with_category_histogram_disagreement": 280,
+    "groups_with_instance_count_disagreement": 256,
+    "pairwise_comparisons": 598
+  },
+  "coco": {
+    "annotation_record_multiplicity": {
+      "1": 411,
+      "2": 145,
+      "3": 151
+    },
+    "annotations": 8199,
+    "categories_declared": 4,
+    "categories_populated": 3,
+    "category_counts": {
+      "1": {
+        "count": 2535,
+        "name": "Left"
+      },
+      "2": {
+        "count": 2590,
+        "name": "Right"
+      },
+      "3": {
+        "count": 3074,
+        "name": "Unidentifiable"
+      },
+      "4": {
+        "count": 0,
+        "name": "Ambiguous"
+      }
+    },
+    "empty_image_records": 0,
+    "empty_physical_observations": 0,
+    "image_records": 1154,
+    "objects_per_image_record": {
+      "count": 1154,
+      "max": 26,
+      "mean": 7.104852686308492,
+      "median": 7.0,
+      "min": 1
+    },
+    "observation_groups": 707,
+    "repeated_observation_groups": 296
+  },
+  "config": {
+    "allowed_image_extensions": [
+      ".jpeg",
+      ".jpg"
+    ],
+    "expected_mode": "L",
+    "hash_algorithm": "sha256",
+    "preserve_annotation_variants": true,
+    "representative_count": 24,
+    "resize_audit_size": 1024,
+    "seed": 2026,
+    "temporal_window_seconds": 60,
+    "verify_area_consistency": true,
+    "verify_polygon_topology": true,
+    "verify_tight_bounding_boxes": true
+  },
+  "images": {
+    "corrupt_or_undecodable": 0,
+    "decoded": 887,
+    "dimension_counts": {
+      "all": {
+        "2048x2048": 887
+      },
+      "test": {
+        "2048x2048": 180
+      },
+      "train": {
+        "2048x2048": 707
+      }
+    },
+    "exact_duplicate_hashes": {
+      "all": {
+        "duplicate_excess_files": 0,
+        "duplicate_hash_groups": 0,
+        "files_in_duplicate_hash_groups": 0
+      },
+      "test": {
+        "duplicate_excess_files": 0,
+        "duplicate_hash_groups": 0,
+        "files_in_duplicate_hash_groups": 0
+      },
+      "train": {
+        "duplicate_excess_files": 0,
+        "duplicate_hash_groups": 0,
+        "files_in_duplicate_hash_groups": 0
+      }
+    },
+    "format_counts": {
+      "all": {
+        "JPEG": 887
+      },
+      "test": {
+        "JPEG": 180
+      },
+      "train": {
+        "JPEG": 707
+      }
+    },
+    "mode_counts": {
+      "all": {
+        "L": 887
+      },
+      "test": {
+        "L": 180
+      },
+      "train": {
+        "L": 707
+      }
+    },
+    "test": 180,
+    "total": 887,
+    "train": 707
+  },
+  "issues": {
+    "by_code": {
+      "bbox_not_tight": 74
+    },
+    "by_severity": {
+      "warning": 74
+    },
+    "total": 74
+  },
+  "missing_references": {
+    "annotations_without_image_record": 0,
+    "coco_filenames_without_physical_train_image": 0,
+    "train_images_without_coco_record": 0
+  },
+  "overlap": {
+    "capture_time": 0,
+    "file_name": 0,
+    "sha256": 0
+  },
+  "per_record_foreground": {
+    "fraction_of_image": {
+      "count": 1154,
+      "max": 0.016693592071533203,
+      "mean": 0.0035898082177808423,
+      "median": 0.003021240234375,
+      "min": 6.628036499023438e-05
+    },
+    "union_pixels": {
+      "count": 1154,
+      "max": 70018.0,
+      "mean": 15056.746967071058,
+      "median": 12672.0,
+      "min": 278.0
+    }
+  },
+  "phase": 0,
+  "phase_gate": {
+    "dataset_integrity_passed": true,
+    "fatal_issue_count": 0,
+    "phase1_started": false
+  },
+  "raw": {
+    "bytes": 750973628,
+    "file_count": 888,
+    "root": "MAGFiLO_1.0_Kaggle_2026",
+    "snapshot_sha256": "b59840e0866f6ba879562f9e02c6bdf9405923c1d9b484b994757130a4a41811",
+    "unchanged": true
+  },
+  "representative_overlays": 24,
+  "resize_fidelity": {
+    "lost_fraction": {
+      "count": 1154,
+      "max": 0.1303030303,
+      "mean": 0.05385970682045061,
+      "median": 0.05243254965,
+      "min": 0.0146283131
+    },
+    "records": 1154
+  },
+  "stored_instance_geometry": {
+    "bbox_area_pixels": {
+      "count": 8199,
+      "max": 385480.50537815,
+      "mean": 13110.506466063589,
+      "median": 4999.775629839995,
+      "min": 13.242411999999867
+    },
+    "bbox_height_pixels": {
+      "count": 8199,
+      "max": 709.8073999999999,
+      "mean": 91.78958944993292,
+      "median": 69.60519999999997,
+      "min": 3.4665999999999713
+    },
+    "bbox_width_pixels": {
+      "count": 8199,
+      "max": 1067.3136,
+      "mean": 103.2195853762654,
+      "median": 74.52260000000001,
+      "min": 3.819999999999993
+    },
+    "foreground_area_pixels": {
+      "count": 8199,
+      "max": 37739.0,
+      "mean": 2119.8349798755944,
+      "median": 1228.0,
+      "min": 9.0
+    }
+  },
+  "temporal_pairs": {
+    "cross_train_test": 3,
+    "within_test": 1,
+    "within_train": 9
+  }
+}

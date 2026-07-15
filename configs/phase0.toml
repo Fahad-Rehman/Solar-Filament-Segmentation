@@ -1,0 +1,36 @@
+[project]
+name = "filament-segmentation-2026"
+project_root = ".."
+raw_root = "MAGFiLO_1.0_Kaggle_2026"
+train_images = "MAGFiLO_1.0_Kaggle_2026/train/train_images"
+test_images = "MAGFiLO_1.0_Kaggle_2026/test/test_images"
+annotation_json = "MAGFiLO_1.0_Kaggle_2026/train/MAGFiLO_1.0_Annotations_kaggle2026_train.json"
+seed = 2026
+
+[audit]
+hash_algorithm = "sha256"
+allowed_image_extensions = [".jpg", ".jpeg"]
+expected_width = 2048
+expected_height = 2048
+expected_mode = "L"
+temporal_window_seconds = 60
+representative_count = 24
+resize_audit_size = 1024
+verify_polygon_topology = true
+verify_area_consistency = true
+verify_tight_bounding_boxes = true
+preserve_annotation_variants = true
+verify_test_decode = true
+allow_test_visual_analysis = false
+
+[outputs]
+reports_dir = "reports"
+data_audit_dir = "reports/data_audit"
+dataset_audit_report = "reports/DATASET_AUDIT.md"
+dataset_schema_report = "reports/DATASET_SCHEMA.md"
+leakage_audit_report = "reports/LEAKAGE_AUDIT.md"
+
+[environment]
+python_executable = "solar-env/bin/python"
+cuda_device = "cuda:0"
+expected_compute_capability = "12.0"

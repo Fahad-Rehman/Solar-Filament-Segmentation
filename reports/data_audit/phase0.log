@@ -1,0 +1,9 @@
+2026-07-15 20:33:35,700 INFO Starting Phase 0 audit with config /home/fahad/projects/solar filament competition/configs/phase0.toml
+2026-07-15 20:33:35,700 INFO Raw root is read-only by policy: /home/fahad/projects/solar filament competition/MAGFiLO_1.0_Kaggle_2026
+2026-07-15 20:33:36,087 INFO Snapshotted 888 raw files
+2026-07-15 20:33:42,439 INFO Decoded 887 images
+2026-07-15 20:33:43,567 INFO Validated 8199 annotation records
+2026-07-15 20:34:39,169 INFO Computed 598 annotation-variant comparisons
+2026-07-15 20:36:19,594 INFO Computed 1154 fixed-resize fidelity rows
+2026-07-15 20:36:40,226 INFO Wrote 24 train-only representative overlays
+2026-07-15 20:36:40,623 INFO Phase 0 dataset integrity result: PASS (0 fatal issues, 74 warnings)
