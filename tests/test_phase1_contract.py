@@ -327,9 +327,8 @@ class Phase1ManifestContractTests(unittest.TestCase):
         raw_after = manifest.snapshot_tree(RAW_ROOT)
         self.assertEqual(raw_after, raw_before)
 
-    def test_no_phase2_conversion_model_inference_or_training_artifacts(self) -> None:
+    def test_no_phase3_conversion_model_inference_or_training_artifacts(self) -> None:
         for path in (
-            PROJECT_ROOT / "splits",
             PROJECT_ROOT / "data_processed" / "yolo26",
             PROJECT_ROOT / "data_processed" / "mask2former",
             PROJECT_ROOT / "experiments" / "yolo26s_baseline",
@@ -339,7 +338,7 @@ class Phase1ManifestContractTests(unittest.TestCase):
                 self.assertEqual(
                     [item for item in path.rglob("*") if item.is_file() and item.name != ".gitkeep"],
                     [],
-                    f"Phase 2 artifact found under {path}",
+                    f"Phase 3/conversion/training artifact found under {path}",
                 )
 
         prohibited_suffixes = {".pt", ".pth", ".ckpt", ".safetensors", ".onnx"}

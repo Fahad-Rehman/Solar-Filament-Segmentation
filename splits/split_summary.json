@@ -1,0 +1,386 @@
+{
+  "canonical_phase1": {
+    "immutable": true,
+    "manifest_records": 1334
+  },
+  "counts": {
+    "annotation_instances_by_split": {
+      "development_train": 6924,
+      "official_test": 0,
+      "quarantine_test_temporal": 18,
+      "validation": 1257
+    },
+    "category_instances_by_split": {
+      "development_train": {
+        "1": 2152,
+        "2": 2199,
+        "3": 2573,
+        "4": 0
+      },
+      "official_test": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "quarantine_test_temporal": {
+        "1": 7,
+        "2": 2,
+        "3": 9,
+        "4": 0
+      },
+      "validation": {
+        "1": 376,
+        "2": 389,
+        "3": 492,
+        "4": 0
+      }
+    },
+    "combined_temporal_clusters": 874,
+    "labeled_manifest_records": 1154,
+    "labeled_temporal_clusters": 698,
+    "manifest_records_by_split": {
+      "development_train": 974,
+      "official_test": 180,
+      "quarantine_test_temporal": 3,
+      "validation": 177
+    },
+    "physical_observations_by_split": {
+      "development_train": 598,
+      "official_test": 180,
+      "quarantine_test_temporal": 3,
+      "validation": 106
+    },
+    "source_annotation_relationships": 8199,
+    "temporal_clusters_by_split": {
+      "development_train": 590,
+      "official_test": 179,
+      "quarantine_test_temporal": 3,
+      "validation": 105
+    }
+  },
+  "distribution_balance": {
+    "aggregation_policy": "continuous/count fields use the median across independent variants; category proportions aggregate all variant counts without choosing a variant",
+    "development_train": {
+      "annotation_variant_count_counts": {
+        "1": 348,
+        "2": 124,
+        "3": 126
+      },
+      "capture_year_counts": {
+        "2011": 75,
+        "2012": 80,
+        "2013": 83,
+        "2014": 85,
+        "2015": 74,
+        "2016": 69,
+        "2017": 59,
+        "2018": 23,
+        "2019": 11,
+        "2020": 7,
+        "2021": 22,
+        "2022": 10
+      },
+      "mean_category_proportions": {
+        "1": 0.29586340101756964,
+        "2": 0.30717458062434233,
+        "3": 0.39696201835808803,
+        "4": 0.0
+      },
+      "median_foreground_fraction": {
+        "count": 598,
+        "max": 0.015053272247314453,
+        "mean": 0.003536776954115035,
+        "median": 0.00309675931930542,
+        "min": 8.916854858398438e-05
+      },
+      "median_instance_count": {
+        "count": 598,
+        "max": 21.0,
+        "mean": 7.275083612040134,
+        "median": 7.0,
+        "min": 1.0
+      },
+      "median_polygon_vertex_count": {
+        "count": 598,
+        "max": 2183.0,
+        "mean": 564.8494983277592,
+        "median": 509.5,
+        "min": 16.0
+      },
+      "physical_observations": 598,
+      "site_suffix_counts": {
+        "Bh": 101,
+        "Ch": 100,
+        "Lh": 112,
+        "Mh": 107,
+        "Th": 93,
+        "Uh": 85
+      }
+    },
+    "eligible_reference": {
+      "annotation_variant_count_counts": {
+        "1": 408,
+        "2": 145,
+        "3": 151
+      },
+      "capture_year_counts": {
+        "2011": 86,
+        "2012": 92,
+        "2013": 100,
+        "2014": 102,
+        "2015": 85,
+        "2016": 80,
+        "2017": 71,
+        "2018": 26,
+        "2019": 14,
+        "2020": 8,
+        "2021": 28,
+        "2022": 12
+      },
+      "mean_category_proportions": {
+        "1": 0.2957759767666911,
+        "2": 0.30614543433281427,
+        "3": 0.3980785889004946,
+        "4": 0.0
+      },
+      "median_foreground_fraction": {
+        "count": 704,
+        "max": 0.015053272247314453,
+        "mean": 0.0035235641354864292,
+        "median": 0.003075242042541504,
+        "min": 8.666515350341797e-05
+      },
+      "median_instance_count": {
+        "count": 704,
+        "max": 26.0,
+        "mean": 7.323153409090909,
+        "median": 7.0,
+        "min": 1.0
+      },
+      "median_polygon_vertex_count": {
+        "count": 704,
+        "max": 2183.0,
+        "mean": 564.1420454545455,
+        "median": 505.0,
+        "min": 16.0
+      },
+      "physical_observations": 704,
+      "site_suffix_counts": {
+        "Bh": 118,
+        "Ch": 124,
+        "Lh": 127,
+        "Mh": 125,
+        "Th": 109,
+        "Uh": 101
+      }
+    },
+    "quarantine_test_temporal": {
+      "annotation_variant_count_counts": {
+        "1": 3
+      },
+      "capture_year_counts": {
+        "2013": 1,
+        "2015": 1,
+        "2020": 1
+      },
+      "mean_category_proportions": {
+        "1": 0.2888888888888889,
+        "2": 0.07407407407407407,
+        "3": 0.6370370370370371,
+        "4": 0.0
+      },
+      "median_foreground_fraction": {
+        "count": 3,
+        "max": 0.008058309555053711,
+        "mean": 0.0031433900197347007,
+        "median": 0.0008594989776611328,
+        "min": 0.0005123615264892578
+      },
+      "median_instance_count": {
+        "count": 3,
+        "max": 9.0,
+        "mean": 6.0,
+        "median": 5.0,
+        "min": 4.0
+      },
+      "median_polygon_vertex_count": {
+        "count": 3,
+        "max": 1275.0,
+        "mean": 504.6666666666667,
+        "median": 121.0,
+        "min": 118.0
+      },
+      "physical_observations": 3,
+      "site_suffix_counts": {
+        "Ch": 1,
+        "Th": 1,
+        "Uh": 1
+      }
+    },
+    "source_scope": "labeled training physical observations only; official test excluded",
+    "validation": {
+      "annotation_variant_count_counts": {
+        "1": 60,
+        "2": 21,
+        "3": 25
+      },
+      "capture_year_counts": {
+        "2011": 11,
+        "2012": 12,
+        "2013": 17,
+        "2014": 17,
+        "2015": 11,
+        "2016": 11,
+        "2017": 12,
+        "2018": 3,
+        "2019": 3,
+        "2020": 1,
+        "2021": 6,
+        "2022": 2
+      },
+      "mean_category_proportions": {
+        "1": 0.29528277203060277,
+        "2": 0.30033949582023156,
+        "3": 0.40437773214916567,
+        "4": 0.0
+      },
+      "median_foreground_fraction": {
+        "count": 106,
+        "max": 0.011008262634277344,
+        "mean": 0.0034490238945439175,
+        "median": 0.002989053726196289,
+        "min": 8.666515350341797e-05
+      },
+      "median_instance_count": {
+        "count": 106,
+        "max": 26.0,
+        "mean": 7.59433962264151,
+        "median": 7.0,
+        "min": 1.0
+      },
+      "median_polygon_vertex_count": {
+        "count": 106,
+        "max": 2032.0,
+        "mean": 560.1509433962265,
+        "median": 494.5,
+        "min": 16.5
+      },
+      "physical_observations": 106,
+      "site_suffix_counts": {
+        "Bh": 17,
+        "Ch": 24,
+        "Lh": 15,
+        "Mh": 18,
+        "Th": 16,
+        "Uh": 16
+      }
+    },
+    "validation_drift": {
+      "balance_components": {
+        "annotation_variant_count_total_variation": 0.02136042024013725,
+        "capture_year_total_variation": 0.07324721269296738,
+        "category_1_mean_proportion_absolute_drift": 0.0004932047360883263,
+        "category_2_mean_proportion_absolute_drift": 0.005805938512582709,
+        "category_3_mean_proportion_absolute_drift": 0.006299143248671091,
+        "category_4_mean_proportion_absolute_drift": 0.0,
+        "median_foreground_fraction_quintile_total_variation": 0.03481453687821612,
+        "median_instance_count_quintile_total_variation": 0.023316895368782148,
+        "median_polygon_vertex_count_quintile_total_variation": 0.050841552315608926,
+        "site_suffix_total_variation": 0.057756217838765
+      },
+      "balance_score": 0.27393512183181895,
+      "maximum_capture_year_share_drift": 0.01838550600343053,
+      "maximum_site_suffix_share_drift": 0.050278730703259,
+      "maximum_variant_count_share_drift": 0.021360420240137235
+    }
+  },
+  "eligible_labeled_physical_observations": 704,
+  "input_sha256": {
+    "canonical/canonical_manifest.csv": "c404f3690a4dfadb03279ed125ee28b3616a6a8bd59081f251d55cf7c0272d19",
+    "canonical/canonical_manifest.parquet": "96db75abd0bff0349da722e1fad3dabe22755b7a0e24bcda01c89a80e6535435",
+    "canonical/manifest_checksums.json": "c5244dac71d7dd62f98eacb8acb3536a59779a1c654c41cc512b6279170fc916",
+    "canonical/manifest_schema.json": "ca447011fe2610c1d13a2256c0ef07e8fefeb337e0198d4ac215128d6401f385",
+    "canonical/manifest_summary.json": "cdac3cff8afbf536fd6dc302a14f26ac07e841ac9c89acfa152722da8505fb2c",
+    "canonical/test_manifest.csv": "458a9a48c82c14dcd7061925d0bd700a14e8089ff9d77a2f5a7b4f73fb691df7",
+    "canonical/test_manifest.parquet": "7f42b92dcf5ed77ad3a10d35650723ce8e744b64b1d83efd26c22d72651e1bb4",
+    "canonical/train_manifest.csv": "9da6dc52ab2cf035dbe3c3f3034f9bab5197e24fb73ddabd5c3887f40cf4dff4",
+    "canonical/train_manifest.parquet": "3baba8ad1aa7c06ebabef0c4bb743d6eccf3848ec3947cc2761e8ad68a5ae950",
+    "raw_snapshot": "b59840e0866f6ba879562f9e02c6bdf9405923c1d9b484b994757130a4a41811"
+  },
+  "phase": 2,
+  "phase_gate": {
+    "grouped_split_passed": true,
+    "phase3_started": false
+  },
+  "purpose": "one internal leakage-safe development split; not an official Kaggle split",
+  "quarantine": {
+    "future_final_retraining_policy": "deferred pending organizer clarification",
+    "group_ids": [
+      "20130208063154uh",
+      "20150913082014th",
+      "20201228202430ch"
+    ],
+    "physical_group_count": 3,
+    "raw_files_moved_deleted_renamed_or_modified": false,
+    "temporal_cluster_ids": [
+      "TC-0051",
+      "TC-0101",
+      "TC-0158"
+    ]
+  },
+  "schema_version": 1,
+  "seed": 2026,
+  "selection": {
+    "base_seed": 2026,
+    "candidate_count": 4096,
+    "distribution_balance_components": {
+      "annotation_variant_count_total_variation": 0.02136042024013725,
+      "capture_year_total_variation": 0.07324721269296738,
+      "category_1_mean_proportion_absolute_drift": 0.0004932047360883263,
+      "category_2_mean_proportion_absolute_drift": 0.005805938512582709,
+      "category_3_mean_proportion_absolute_drift": 0.006299143248671091,
+      "category_4_mean_proportion_absolute_drift": 0.0,
+      "median_foreground_fraction_quintile_total_variation": 0.03481453687821612,
+      "median_instance_count_quintile_total_variation": 0.023316895368782148,
+      "median_polygon_vertex_count_quintile_total_variation": 0.050841552315608926,
+      "site_suffix_total_variation": 0.057756217838765
+    },
+    "distribution_balance_score": 0.27393512183181895,
+    "eligible_physical_observations": 704,
+    "eligible_temporal_assignment_units": 695,
+    "method": "stable SHA-256 ranked temporal-cluster candidates",
+    "official_test_used_for_scoring": false,
+    "selected_candidate_index": 2750,
+    "selected_validation_physical_observations": 106,
+    "selected_validation_temporal_assignment_units": 105,
+    "target_validation_physical_observations": 106,
+    "tie_breaking": "size error, balance score, assignment SHA-256, candidate index",
+    "validation_cluster_assignment_sha256": "5dc2a4481ce3c58c7bfb5114842ed9146588189638ac4ac1c6e4abe75bfdc2d8",
+    "validation_size_absolute_error": 0
+  },
+  "split_policy_version": "phase2-grouped-temporal-v1",
+  "target_validation_fraction": 0.15,
+  "validation": {
+    "all_annotation_variants_preserved": true,
+    "all_source_annotation_relationships_preserved": true,
+    "canonical_artifacts_unchanged": true,
+    "canonical_checksums_verified": true,
+    "complete_labeled_record_partition": true,
+    "csv_parquet_values_schema_and_order_match": true,
+    "deterministic_twin_build_verified": true,
+    "development_temporal_clusters_do_not_cross_splits": true,
+    "group_ids_do_not_cross_splits": true,
+    "image_hashes_do_not_cross_splits": true,
+    "no_phase3_or_model_artifacts": true,
+    "official_test_isolated": true,
+    "physical_image_ids_do_not_cross_splits": true,
+    "raw_snapshot_unchanged": true,
+    "test_connected_train_groups_quarantined": true
+  },
+  "validation_fraction": 0.15056818181818182,
+  "validation_fraction_bounds": [
+    0.14,
+    0.16
+  ]
+}

@@ -1,0 +1,48 @@
+[project]
+name = "filament-segmentation-2026"
+project_root = ".."
+raw_root = "MAGFiLO_1.0_Kaggle_2026"
+seed = 2026
+
+[inputs]
+canonical_dir = "data_processed/canonical"
+canonical_manifest_parquet = "data_processed/canonical/canonical_manifest.parquet"
+canonical_schema_json = "data_processed/canonical/manifest_schema.json"
+canonical_summary_json = "data_processed/canonical/manifest_summary.json"
+canonical_checksums_json = "data_processed/canonical/manifest_checksums.json"
+
+[split]
+schema_version = 1
+policy_version = "phase2-grouped-temporal-v1"
+hash_algorithm = "sha256"
+expected_manifest_checksums_sha256 = "c5244dac71d7dd62f98eacb8acb3536a59779a1c654c41cc512b6279170fc916"
+expected_validation_assignment_sha256 = "5dc2a4481ce3c58c7bfb5114842ed9146588189638ac4ac1c6e4abe75bfdc2d8"
+expected_canonical_records = 1334
+expected_labeled_records = 1154
+expected_labeled_groups = 707
+expected_test_records = 180
+expected_quarantine_groups = 3
+expected_eligible_groups = 704
+expected_source_annotations = 8199
+target_validation_fraction = 0.15
+min_validation_fraction = 0.14
+max_validation_fraction = 0.16
+candidate_count = 4096
+verify_reproducible_build = true
+parquet_compression = "zstd"
+
+[outputs]
+output_dir = "splits"
+group_assignments_csv = "group_assignments.csv"
+group_assignments_parquet = "group_assignments.parquet"
+development_train_csv = "development_train_manifest.csv"
+development_train_parquet = "development_train_manifest.parquet"
+validation_csv = "validation_manifest.csv"
+validation_parquet = "validation_manifest.parquet"
+quarantine_csv = "quarantine_test_temporal_manifest.csv"
+quarantine_parquet = "quarantine_test_temporal_manifest.parquet"
+official_test_csv = "official_test_manifest.csv"
+official_test_parquet = "official_test_manifest.parquet"
+summary_json = "split_summary.json"
+schema_json = "split_schema.json"
+checksums_json = "split_checksums.json"

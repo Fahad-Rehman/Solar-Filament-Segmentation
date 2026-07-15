@@ -1,9 +1,8 @@
 """Integration contract for the immutable Phase 0 audit.
 
 These tests intentionally exercise the downloaded dataset but never write below
-the raw dataset root.  They also guard the boundary between Phase 0 and later
-phases: no splits, converted labels, weights, predictions, or training artifacts
-may appear while this suite is in force.
+the raw dataset root. They also guard the still-prohibited downstream boundary:
+no converted labels, weights, predictions, or training artifacts may appear.
 """
 
 from __future__ import annotations
@@ -166,16 +165,15 @@ class PhaseBoundaryTests(unittest.TestCase):
             self.assertEqual(row["authorized_full_runs"], "1")
             self.assertEqual(row["completed_full_runs"], "0")
 
-    def test_no_phase2_conversion_or_training_artifacts_exist(self) -> None:
+    def test_no_phase3_conversion_or_training_artifacts_exist(self) -> None:
         for directory in (
-            PROJECT_ROOT / "splits",
             PROJECT_ROOT / "data_processed" / "yolo26",
             PROJECT_ROOT / "data_processed" / "mask2former",
             PROJECT_ROOT / "experiments" / "yolo26s_baseline",
             PROJECT_ROOT / "experiments" / "mask2former_baseline",
         ):
             unexpected = [path for path in directory.rglob("*") if path.is_file() and path.name != ".gitkeep"]
-            self.assertEqual(unexpected, [], msg=f"Unexpected Phase 1/training artifacts: {unexpected}")
+            self.assertEqual(unexpected, [], msg=f"Unexpected conversion/training artifacts: {unexpected}")
 
         prohibited_suffixes = {".pt", ".pth", ".ckpt", ".safetensors", ".onnx"}
         prohibited: list[Path] = []

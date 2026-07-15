@@ -1,7 +1,7 @@
-"""Dataset audit and canonical-manifest utilities.
+"""Dataset audit, canonical-manifest, and grouped-split utilities.
 
-Phase 1 adds record-preserving canonicalization only. Split creation and
-annotation conversion remain outside this package until later phase gates.
+Phase 2 adds one frozen leakage-safe development split. Annotation conversion
+and model work remain outside this package until later phase gates.
 """
 
 from .canonical_manifest import (
@@ -20,6 +20,26 @@ from .canonical_manifest import (
     stable_record_id,
 )
 
+from .grouped_split import (
+    ALL_SPLITS,
+    DEVELOPMENT_TRAIN,
+    GROUP_ASSIGNMENT_COLUMNS,
+    OFFICIAL_TEST,
+    QUARANTINE,
+    RECORD_MANIFEST_COLUMNS,
+    VALIDATION,
+    SplitBuildResult,
+    SplitConfig,
+    SplitValidationError,
+    build_grouped_split,
+    build_physical_group_summaries,
+    derive_record_manifests,
+    distribution_balance_summary,
+    load_split_config,
+    select_grouped_assignments,
+    validate_split_outputs,
+)
+
 from .phase0_audit import (
     AuditConfig,
     AuditResult,
@@ -33,26 +53,43 @@ from .phase0_audit import (
 )
 
 __all__ = [
+    "ALL_SPLITS",
+    "DEVELOPMENT_TRAIN",
     "FIELD_SPECS",
+    "GROUP_ASSIGNMENT_COLUMNS",
     "MANIFEST_COLUMNS",
+    "OFFICIAL_TEST",
+    "QUARANTINE",
+    "RECORD_MANIFEST_COLUMNS",
     "TEST_FORBIDDEN_CONTENT_FIELDS",
+    "VALIDATION",
     "AuditConfig",
     "AuditResult",
     "ManifestBuildResult",
     "ManifestConfig",
     "ManifestValidationError",
     "PolygonCheck",
+    "SplitBuildResult",
+    "SplitConfig",
+    "SplitValidationError",
     "build_canonical_manifest",
+    "build_grouped_split",
     "build_observation_groups",
+    "build_physical_group_summaries",
+    "derive_record_manifests",
+    "distribution_balance_summary",
     "extract_annotation_batch_id",
     "find_temporal_pairs",
     "load_config",
     "load_manifest_config",
+    "load_split_config",
     "parse_capture_time",
     "run_audit",
+    "select_grouped_assignments",
     "stable_annotation_set_id",
     "stable_group_id",
     "stable_physical_image_id",
     "stable_record_id",
     "validate_polygon",
+    "validate_split_outputs",
 ]

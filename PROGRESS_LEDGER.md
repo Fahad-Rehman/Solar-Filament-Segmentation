@@ -6,8 +6,8 @@ Last updated: 2026-07-15
 
 - Phase 0 — repository, environment, dataset, annotation, and leakage audit: **complete; gate passed**.
 - Phase 1 — deterministic canonical manifest: **complete; gate passed**.
-- Phase 2 — grouped split creation and near-test exclusion policy: **not started and not authorized**.
-- Annotation conversion, model-weight download, inference, training, and submission generation: **not started**.
+- Phase 2 — leakage-safe grouped development split and temporal quarantine: **complete; gate passed**.
+- Phase 3, annotation conversion, model-weight download, inference, training, and submission generation: **not started and not authorized**.
 
 ## Repository state
 
@@ -15,6 +15,7 @@ Last updated: 2026-07-15
 - Current branch: `main`.
 - Phase 0 implementation commit: `0d184f3 data: implement phase 0 dataset and leakage audit`.
 - Baseline at the start of Phase 1: `ae665f5 chore: exclude generated audit artifacts`.
+- Phase 1 implementation commit and Phase 2 baseline: `7716941 data: add canonical dataset manifest`.
 - The immutable raw dataset remains under `MAGFiLO_1.0_Kaggle_2026/` and is ignored by Git.
 - `EXPERIMENT_REGISTRY.csv` still contains exactly `yolo26s_baseline` and `mask2former_baseline`, both `planned`, with zero completed full runs. Its SHA-256 remains `4c278ac5d340b0f26fa4b56696bbddfc6390b68f208d4fe9ea52091fe936e46a`.
 
@@ -41,7 +42,7 @@ Last updated: 2026-07-15
 - All train rows have `split=unassigned`; all official-test rows have `split=official_test`. No train or validation assignment exists.
 - Official-test annotation IDs, variant fields, counts, and polygon/area aggregates are null. Phase 1 performed no qualitative test inspection, mask generation, intensity analysis, preprocessing comparison, inference, or model work.
 - Phase 0 temporal IDs are preserved: 874 clusters (861 singletons and 13 two-member clusters). The three cross-set pairs share their original cluster IDs (`TC-0051`, `TC-0101`, and `TC-0158`) and are flagged on both sides.
-- No near-test file was removed, moved, excluded, or quarantined. Phase 2 must resolve the exclusion/quarantine policy before grouped split creation.
+- Phase 1 did not move or exclude near-test files; it deferred their policy to Phase 2. Phase 2 now assigns the three labeled groups to a manifest-only quarantine without changing raw files.
 - No exact train/test filename, capture-timestamp, or SHA-256 overlap exists. No identical image hash appears under different filenames.
 - The raw snapshot remained byte-for-byte identical to Phase 0, and all consumed Phase 0 evidence files retained their input checksums.
 - Two separate CLI invocations produced byte-identical SHA-256 values for all nine canonical artifacts. Each invocation also performs two isolated staged writes and compares every artifact before publication.
@@ -64,12 +65,51 @@ Exactly nine generated artifacts are published under `data_processed/canonical/`
 
 The detailed policy and Phase 2 handoff are documented in `reports/CANONICAL_MANIFEST.md`.
 
+## Phase 2 implementation and verified facts
+
+- The grouped split builder is `src/filament_pipeline/data/grouped_split.py`, invoked through `scripts/create_grouped_split.py --config configs/phase2.toml`.
+- Phase 2 consumes and verifies the committed Phase 1 checksums, reads the typed canonical Parquet manifest, and never overwrites a canonical artifact.
+- The split operates first at physical `group_id` granularity and then at the higher-level `temporal_cluster_60s_id`. All annotation variants and all nine eligible within-train temporal pairs stay atomic.
+- The three test-connected labeled groups are `20130208063154uh`, `20150913082014th`, and `20201228202430ch`. They are assigned `quarantine_test_temporal`, representing 3 physical observations, 3 records, 18 instances, and 3 temporal clusters.
+- Quarantine is manifest-only. No source file was removed, moved, renamed, modified, or copied, and any future final-retraining use remains deferred pending organizer clarification.
+- After quarantine, 704 eligible physical observations occupy 695 temporal assignment units. The frozen allocation is 598 `development_train` groups and 106 `validation` groups.
+- Validation contains 15.0568% of eligible physical observations, inside the configured 14%–16% range.
+- Exact record/instance/temporal-cluster counts are: development train 974/6,924/590; validation 177/1,257/105; quarantine 3/18/3; official test 180/0/179.
+- All 1,154 labeled records and all 8,199 source annotation relationships are partitioned exactly once. Official test remains isolated with all 180 metadata-only records.
+- No `group_id`, `physical_image_id`, image SHA-256, or development temporal cluster crosses assignments.
+- Candidate scoring uses only labeled-train physical summaries. Official-test rows are excluded. The selected candidate is index 2750 of 4,096 under seed 2026, with validation assignment SHA-256 `5dc2a4481ce3c58c7bfb5114842ed9146588189638ac4ac1c6e4abe75bfdc2d8`.
+- Distribution balance covers source site suffix, calendar year, annotation multiplicity, median instance count, median foreground fraction, median polygon vertices, and aggregate chirality proportions. Drift is reported but is not a fatal heuristic threshold.
+- Typed Parquet and inspectable CSV values, schemas, and row order match. Each invocation writes two isolated artifact sets and requires all 13 output hashes to match before publication.
+- The raw snapshot remains `b59840e0866f6ba879562f9e02c6bdf9405923c1d9b484b994757130a4a41811`; canonical Phase 1 checksums and `EXPERIMENT_REGISTRY.csv` remain unchanged.
+- Dedicated Phase 2 unit, negative-leakage, and end-to-end contract tests cover all 22 required areas. No Phase 3, conversion, model, inference, prediction, or training artifact exists.
+- The complete Phase 0 + Phase 1 + Phase 2 suite passes all 90 tests. Cross-process rebuilds under `PYTHONHASHSEED=1` and `PYTHONHASHSEED=987654` produce identical hashes for all 13 outputs; compilation, dependency, and Git whitespace checks also pass.
+
+## Phase 2 outputs
+
+Exactly 13 generated artifacts are published under `splits/` (in addition to the pre-existing scaffold `.gitkeep`):
+
+1. `group_assignments.csv`
+2. `group_assignments.parquet`
+3. `development_train_manifest.csv`
+4. `development_train_manifest.parquet`
+5. `validation_manifest.csv`
+6. `validation_manifest.parquet`
+7. `quarantine_test_temporal_manifest.csv`
+8. `quarantine_test_temporal_manifest.parquet`
+9. `official_test_manifest.csv`
+10. `official_test_manifest.parquet`
+11. `split_summary.json`
+12. `split_schema.json`
+13. `split_checksums.json`
+
+The method, balance tables, notebook warning, checksums, and deferred policy are documented in `reports/SPLIT_AUDIT.md`.
+
 ## Remaining blockers and uncertainties
 
-- There is no blocker to the completed Phase 1 gate.
+- There is no blocker to the completed Phase 2 gate.
 - The official sample submission, submission encoding, evaluator/metric implementation, matching thresholds, and tie-breaking rules are not available locally.
 - Organizer policy for independent annotation variants remains unknown; all variants remain preserved independently.
-- Phase 2 must explicitly choose and document the handling of the three train observations temporally connected to official test.
+- Future final-retraining use of the three quarantined observations remains deferred pending organizer clarification.
 - Filename site suffixes are recorded as source metadata but have no locally available authoritative observatory-name mapping.
 - Mask2Former backbone selection remains deferred. Neither planned model experiment has started.
 
@@ -77,12 +117,13 @@ The detailed policy and Phase 2 handoff are documented in `reports/CANONICAL_MAN
 
 ```bash
 cd '/home/fahad/projects/solar filament competition'
-solar-env/bin/python -m pip install -r requirements/phase1.txt
-solar-env/bin/python scripts/build_canonical_manifest.py --config configs/phase1.toml
+solar-env/bin/python -m pip install -r requirements/phase2.txt
+solar-env/bin/python scripts/create_grouped_split.py --config configs/phase2.toml
 solar-env/bin/python -m unittest discover -s tests -p 'test_*.py' -v
 solar-env/bin/python -m pip check
 git status --short
 git diff --stat
+git diff --check
 ```
 
-Stop at the Phase 1 gate. Do not begin Phase 2 without explicit authorization.
+Stop at the Phase 2 gate. Do not begin Phase 3, annotation conversion, or model work without explicit authorization.

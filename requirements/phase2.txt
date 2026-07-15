@@ -1,0 +1,2 @@
+# Mandatory typed CSV/Parquet parity for the frozen Phase 2 split.
+pyarrow==25.0.0

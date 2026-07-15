@@ -1,0 +1,33 @@
+{
+  "hash_algorithm": "sha256",
+  "inputs": {
+    "canonical/canonical_manifest.csv": "c404f3690a4dfadb03279ed125ee28b3616a6a8bd59081f251d55cf7c0272d19",
+    "canonical/canonical_manifest.parquet": "96db75abd0bff0349da722e1fad3dabe22755b7a0e24bcda01c89a80e6535435",
+    "canonical/manifest_checksums.json": "c5244dac71d7dd62f98eacb8acb3536a59779a1c654c41cc512b6279170fc916",
+    "canonical/manifest_schema.json": "ca447011fe2610c1d13a2256c0ef07e8fefeb337e0198d4ac215128d6401f385",
+    "canonical/manifest_summary.json": "cdac3cff8afbf536fd6dc302a14f26ac07e841ac9c89acfa152722da8505fb2c",
+    "canonical/test_manifest.csv": "458a9a48c82c14dcd7061925d0bd700a14e8089ff9d77a2f5a7b4f73fb691df7",
+    "canonical/test_manifest.parquet": "7f42b92dcf5ed77ad3a10d35650723ce8e744b64b1d83efd26c22d72651e1bb4",
+    "canonical/train_manifest.csv": "9da6dc52ab2cf035dbe3c3f3034f9bab5197e24fb73ddabd5c3887f40cf4dff4",
+    "canonical/train_manifest.parquet": "3baba8ad1aa7c06ebabef0c4bb743d6eccf3848ec3947cc2761e8ad68a5ae950",
+    "raw_snapshot": "b59840e0866f6ba879562f9e02c6bdf9405923c1d9b484b994757130a4a41811"
+  },
+  "outputs": {
+    "development_train_manifest.csv": "c6184011daedf7ca0d7538229ac8f69f841c20ec4c43d52c2878bfa9bfca7e39",
+    "development_train_manifest.parquet": "9634133e11e34cc1f1fe69465be06fd7eee3a52f09ec21c6df53f7ff3740b783",
+    "group_assignments.csv": "ebf56bb56182093a2a5b66e9bd3f680afdf936fba0fef7339fd19ea470fb1d72",
+    "group_assignments.parquet": "0dd518496481c2294c640ff638d59155de4d8a400300cf9019f8088fd7e12c4b",
+    "official_test_manifest.csv": "458a9a48c82c14dcd7061925d0bd700a14e8089ff9d77a2f5a7b4f73fb691df7",
+    "official_test_manifest.parquet": "7f42b92dcf5ed77ad3a10d35650723ce8e744b64b1d83efd26c22d72651e1bb4",
+    "quarantine_test_temporal_manifest.csv": "a97b5f6d4048664899fc5a5eb10dda735e5b11ee2c9fbf207015da127620d18e",
+    "quarantine_test_temporal_manifest.parquet": "258dc45b00dfe2ce72d8a466f74de94920b8441269161d779502b8fe75000124",
+    "split_schema.json": "63a331c489f94dcace04ec741899071edbe84e173ed7dd4b63babf789f4f448b",
+    "split_summary.json": "0578230b5e4eb2c4f090f2fa59d6a386d59cdc2255f08472baa2eaa57462774e",
+    "validation_manifest.csv": "d7ee3c9be054f7e146f41480cca51ea6c7660fd8f03445e39aa5ba291a7837f3",
+    "validation_manifest.parquet": "9694983222b7fe03e10a66da1c65a01784d434f9c956f9012074055f04fc61d6"
+  },
+  "schema_version": 1,
+  "self_checksum_included": false,
+  "self_checksum_note": "split_checksums.json is excluded to avoid recursion",
+  "split_policy_version": "phase2-grouped-temporal-v1"
+}
